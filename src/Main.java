@@ -1,16 +1,31 @@
+static final int THRESHOLD = 500;
+
 void main() {
     int dailyRate = 400;
     int days = 18;
-    int revenue = dailyRate * days;
-    System.out.println("Revenue: " + revenue + " €");
 
-    if (dailyRate == 500) {
-        System.out.println("The daily rate is exactly at the threshold.");
-    } else {
-        System.out.println("The daily rate is below the threshold.");
+    String message = compareThreshold(dailyRate);
+    System.out.println(message);
+
+    for (int day = 1; day <= days; day++) {
+
+        if (day % 5 == 0) {
+            System.out.println("--- End of week ---");
+        }
     }
 
-    for(int i = 1; i <= days; i++) {
-        System.out.println("Day " + i + ": Revenue so far: " + (dailyRate * i) + " €");
+}
+
+int calculateRevenue(int dailyRate, int days) {
+    return dailyRate * days;
+}
+
+String compareThreshold(int dailyRate) {
+    if (dailyRate > THRESHOLD) {
+        return "The daily rate is above the threshold.";
+    } else if (dailyRate == THRESHOLD) {
+        return "The daily rate is exactly at the threshold.";
+    } else {
+        return "The daily rate is below the threshold.";
     }
 }
